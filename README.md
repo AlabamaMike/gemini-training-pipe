@@ -46,16 +46,45 @@ Phase 1 has been successfully implemented with the following components:
 
 ### Setup
 
+#### Option 1: Automated Setup (Recommended)
+
 ```bash
 # Clone the repository
 git clone https://github.com/AlabamaMike/gemini-training-pipe.git
 cd gemini-training-pipe
 
+# Run the setup script
+./setup_venv.sh  # On Windows use: setup_venv.bat
+```
+
+The setup script will:
+- Create a virtual environment
+- Activate it
+- Install all dependencies
+- Optionally install development tools
+
+#### Option 2: Manual Setup
+
+```bash
+# Clone the repository
+git clone https://github.com/AlabamaMike/gemini-training-pipe.git
+cd gemini-training-pipe
+
+# Create and activate virtual environment
+python3 -m venv venv
+source venv/bin/activate  # On Windows use: venv\Scripts\activate
+
 # Install dependencies
+pip install --upgrade pip
 pip install -e .
 
-# Or install with extras
+# Or install with extras for development
 pip install -e ".[dev,wandb]"
+```
+
+**Note:** Always activate the virtual environment before working on the project:
+```bash
+source venv/bin/activate  # On Windows use: venv\Scripts\activate
 ```
 
 ## Quick Start
